@@ -18,6 +18,34 @@
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); line-height: 1.65; background: #fff; }
 
+    /* Login overlay */
+    #login {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--lav-soft);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    #login[hidden] { display: none; }
+    .login-box {
+      background: #fff; border: 1.5px solid var(--lav-border); border-top: 6px solid var(--lime);
+      border-radius: 14px; padding: 2rem; width: 100%; max-width: 380px; text-align: center;
+      box-shadow: 0 4px 16px rgba(109, 40, 217, 0.1);
+    }
+    .login-box h1 { color: var(--lav); font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .login-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .login-box label { display: block; text-align: left; font-weight: 600; margin-bottom: 0.3rem; }
+    .login-box input {
+      width: 100%; padding: 0.7rem 0.8rem; font-size: 1rem;
+      border: 1.5px solid var(--lav-border); border-radius: 8px; margin-bottom: 1rem;
+    }
+    .login-box input:focus { outline: 2px solid var(--lime); border-color: var(--lav); }
+    .login-box button {
+      width: 100%; padding: 0.75rem; font-size: 1rem; font-weight: 700;
+      background: var(--lav); color: #fff; border: none; border-radius: 8px; cursor: pointer;
+    }
+    .login-box button:hover { background: var(--lime); color: var(--ink); }
+    .login-box button:disabled { opacity: 0.6; cursor: wait; }
+    #loginMsg { min-height: 1.4rem; margin-top: 0.8rem; font-size: 0.9rem; color: #B91C1C; }
+
     nav {
       position: sticky; top: 0; z-index: 10;
       background: var(--lav); padding: 0.75rem 1rem;
@@ -33,6 +61,7 @@
     header h1 { color: var(--lav); font-size: 2.4rem; }
     header .subtitle { color: var(--muted); margin-top: 0.4rem; }
     header .by { margin-top: 1rem; font-weight: 600; }
+    header .welcome { margin-top: 0.4rem; color: var(--lav); font-size: 0.95rem; }
 
     main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
     section { margin-bottom: 2.5rem; }
@@ -70,6 +99,11 @@
     .topo h3 { margin-top: 0; }
     .caption { color: var(--muted); font-size: 0.9rem; }
 
+    .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin: 0.8rem 0 1.2rem; }
+    .term { background: #fff; border: 1.5px solid var(--lav-border); border-top: 5px solid var(--lime); border-radius: 10px; padding: 0.8rem 1rem; }
+    .term strong { color: var(--lav); display: block; font-size: 1.05rem; }
+    .term p { font-size: 0.92rem; margin: 0.3rem 0 0; }
+
     table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.95rem; }
     th, td { border: 1px solid var(--lav-border); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
     th { background: var(--lav); color: #fff; }
@@ -92,35 +126,157 @@
     details { margin-top: 0.4rem; }
     summary { cursor: pointer; color: var(--lav); font-weight: 600; }
 
+    /* Grades */
+    .part-title { margin: 1rem 0 0.4rem; }
+    .part-title small { color: var(--muted); font-weight: 400; }
+    .entry-list { margin-bottom: 0.4rem; }
+    .entry-row {
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 0.5rem; background: #fff; border: 1.5px solid var(--lav-border);
+      border-radius: 8px; padding: 0.5rem 0.7rem;
+    }
+    .entry-label { font-weight: 600; min-width: 90px; color: var(--lav); }
+    .score-input {
+      width: 90px; padding: 0.4rem 0.5rem; font-size: 0.95rem;
+      border: 1.5px solid var(--lav-border); border-radius: 6px;
+    }
+    .score-input:focus { outline: 2px solid var(--lime); border-color: var(--lav); }
+    .add-btn, .remove-btn {
+      border: 1px solid var(--lav-border); background: var(--lav-soft); color: var(--lav);
+      border-radius: 6px; cursor: pointer; font-weight: 600;
+    }
+    .add-btn { padding: 0.4rem 0.9rem; margin-bottom: 1rem; }
+    .remove-btn { padding: 0.2rem 0.6rem; font-size: 1.1rem; margin-left: auto; }
+    .remove-btn:hover, .add-btn:hover { background: var(--lime); color: var(--ink); }
+    .grade-btn {
+      margin-top: 0.8rem; padding: 0.6rem 1.4rem; font-size: 1rem; font-weight: 700;
+      background: var(--lav); color: #fff; border: none; border-radius: 8px; cursor: pointer;
+    }
+    .grade-btn:hover { background: var(--lime); color: var(--ink); }
+    .grade-btn:disabled { opacity: 0.6; cursor: wait; }
+    #gradeMsg { min-height: 1.4rem; margin-top: 0.6rem; font-weight: 600; }
+    .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .gauge-card {
+      background: #fff; border: 1.5px solid var(--lav-border); border-top: 5px solid var(--lime);
+      border-radius: 12px; padding: 0.8rem; text-align: center;
+    }
+    .gauge-card.overall { background: var(--lav-soft); }
+    .gauge-card svg { width: 100%; max-width: 200px; height: auto; }
+    .gauge-legend { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+
     footer {
       text-align: center; color: var(--muted); font-size: 0.9rem;
       padding: 1.5rem; border-top: 1px solid var(--lav-border);
+    }
+    footer button {
+      margin-top: 0.6rem; background: none; border: 1px solid var(--lav-border);
+      color: var(--lav); padding: 0.3rem 0.8rem; border-radius: 6px; cursor: pointer;
     }
 
     @media (max-width: 600px) {
       header h1 { font-size: 1.8rem; }
       h2 { font-size: 1.35rem; }
     }
+    .hint { color: var(--muted); font-size: 0.85rem; margin: 0.4rem 0; }
+    .login-box .hint { text-align: left; }
+    .login-box .link-btn { background: none; color: var(--lav); width: auto; margin-top: 0.6rem; font-weight: 600; }
+    .login-box .link-btn:hover { background: none; color: var(--lav); text-decoration: underline; }
+    .pw-input { width: 220px; padding: 0.4rem 0.5rem; font-size: 0.95rem; border: 1.5px solid var(--lav-border); border-radius: 6px; }
+    .pw-input:focus { outline: 2px solid var(--lime); border-color: var(--lav); }
+    [hidden] { display: none !important; }
+        /* Mobile burger menu */
+    .menu-toggle {
+      display: none; background: none; border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #fff; border-radius: 8px; padding: 0.35rem 0.6rem; cursor: pointer; line-height: 0;
+    }
+    .menu-toggle svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: center; }
+
+    @media (max-width: 700px) {
+      nav { justify-content: space-between; align-items: center; padding: 0.6rem 1rem; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; width: 100%; flex-direction: column; align-items: stretch;
+        gap: 0.2rem; padding-top: 0.6rem;
+      }
+      nav.open .nav-links { display: flex; }
+      nav .nav-links a { display: block; padding: 0.55rem 0.7rem; font-size: 0.95rem; }
+    }
   </style>
 </head>
 <body>
 
+<!-- Student number login -->
+<div id="login">
+  <div class="login-box">
+    <h1>Networking Fundamentals</h1>
+    <p>BSIT 2-2 and BSIT 2-3. Enter your student number to continue.</p>
+
+    <form id="loginForm" autocomplete="off">
+      <label for="studentNo">Student number</label>
+      <input id="studentNo" type="text" inputmode="numeric" placeholder="e.g. 202835120" maxlength="20" required>
+
+      <div id="pwWrap" hidden>
+        <label for="password">Password</label>
+        <input id="password" type="password" maxlength="64" autocomplete="current-password">
+      </div>
+      <div id="confirmWrap" hidden>
+        <label for="password2">Confirm password</label>
+        <input id="password2" type="password" maxlength="64" autocomplete="new-password">
+        <p class="hint">At least 8 characters, with at least one letter and one number.</p>
+      </div>
+
+      <button id="loginBtn" type="submit">Continue</button>
+    </form>
+
+    <form id="forceForm" autocomplete="off" hidden>
+      <p class="hint">Your professor reset your password. Set a new password to continue.</p>
+      <label for="forceNew">New password</label>
+      <input id="forceNew" type="password" maxlength="64" required>
+      <label for="forceNew2">Confirm new password</label>
+      <input id="forceNew2" type="password" maxlength="64" required>
+      <p class="hint">At least 8 characters, with at least one letter and one number.</p>
+      <button id="forceBtn" type="submit">Save new password</button>
+    </form>
+
+    <button id="backBtn" class="link-btn" type="button" hidden>Use a different student number</button>
+    <p id="forgotHint" class="hint" hidden>Forgot your password? Ask your professor for a reset.</p>
+    <div id="loginMsg" role="alert"></div>
+    <div id="forceMsg" role="alert"></div>
+  </div>
+</div>
+<div id="app" hidden>
 <nav>
-  <a href="#objectives">Objectives</a>
-  <a href="#basics">Networks</a>
-  <a href="#topologies">Topologies</a>
-  <a href="#osi">OSI Model</a>
-  <a href="#media">Media &amp; Devices</a>
-  <a href="#datalink">Data Link</a>
-  <a href="#network">Network Layer</a>
-  <a href="#transport">Transport &amp; Security</a>
-  <a href="#summary">Summary</a>
+  <button class="menu-toggle" id="menuToggle" type="button"
+          aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#objectives">Objectives</a>
+    <a href="#basics">Networks</a>
+    <a href="#topologies">Topologies</a>
+    <a href="#osi">OSI Model</a>
+    <a href="#media">Media &amp; Devices</a>
+    <a href="#datalink">Data Link</a>
+    <a href="#network">Network Layer</a>
+    <a href="#transport">Transport</a>
+    <a href="#services">Services</a>
+    <a href="#security">Security</a>
+    <a href="#grades">Grades</a>
+    <a href="#summary">Summary</a>
+    <a href="#profile">Profile</a>
+  </div>
 </nav>
 
 <header>
   <h1>Networking Fundamentals</h1>
   <p class="subtitle">PAMANTASAN NG LUNGSOD NG MAYNILA</p>
   <p class="by">Prepared by: Dr. Jerwin M. Montellano</p>
+  <p class="welcome" id="welcome"></p>
 </header>
 
 <main>
@@ -168,15 +324,12 @@
       <h3>Bus Topology</h3>
       <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bus topology diagram">
         <rect x="0" y="0" width="600" height="220" fill="#fff"/>
-        <!-- Backbone segment -->
         <rect x="80" y="130" width="440" height="10" fill="#6D28D9"/>
-        <!-- Terminators -->
         <rect x="60" y="126" width="20" height="18" fill="#1E293B"/>
         <rect x="520" y="126" width="20" height="18" fill="#1E293B"/>
         <text x="70" y="162" font-size="12" text-anchor="middle" fill="#1E293B">Terminator</text>
         <text x="530" y="162" font-size="12" text-anchor="middle" fill="#1E293B">Terminator</text>
         <text x="300" y="158" font-size="13" text-anchor="middle" fill="#6D28D9" font-weight="bold">SEGMENT (shared cable)</text>
-        <!-- Drop lines and computers -->
         <g stroke="#84CC16" stroke-width="3">
           <line x1="140" y1="130" x2="140" y2="100"/>
           <line x1="250" y1="130" x2="250" y2="100"/>
@@ -211,10 +364,8 @@
           <line x1="300" y1="150" x2="450" y2="70"/>
           <line x1="300" y1="150" x2="450" y2="230"/>
         </g>
-        <!-- Hub -->
         <rect x="265" y="125" width="70" height="50" rx="6" fill="#6D28D9"/>
         <text x="300" y="155" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">Hub</text>
-        <!-- Computers -->
         <g fill="#F3E8FF" stroke="#6D28D9" stroke-width="1.5">
           <rect x="105" y="40" width="90" height="50" rx="6"/>
           <rect x="105" y="210" width="90" height="50" rx="6"/>
@@ -237,14 +388,12 @@
       <h3>Extended Star Topology</h3>
       <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Extended star topology diagram">
         <rect x="0" y="0" width="640" height="340" fill="#fff"/>
-        <!-- Core switch to distribution switches -->
         <g stroke="#84CC16" stroke-width="3">
           <line x1="320" y1="160" x2="160" y2="90"/>
           <line x1="320" y1="160" x2="160" y2="250"/>
           <line x1="320" y1="160" x2="480" y2="90"/>
           <line x1="320" y1="160" x2="480" y2="250"/>
         </g>
-        <!-- Leaf PCs -->
         <g stroke="#6D28D9" stroke-width="1.5" fill="none">
           <line x1="80" y1="60" x2="130" y2="90"/>
           <line x1="80" y1="120" x2="130" y2="95"/>
@@ -255,10 +404,8 @@
           <line x1="560" y1="220" x2="510" y2="245"/>
           <line x1="560" y1="280" x2="510" y2="250"/>
         </g>
-        <!-- Core switch -->
         <rect x="270" y="135" width="100" height="50" rx="6" fill="#6D28D9"/>
         <text x="320" y="165" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold">Core Switch</text>
-        <!-- Distribution switches -->
         <g fill="#84CC16">
           <rect x="120" y="75" width="80" height="30" rx="5"/>
           <rect x="120" y="235" width="80" height="30" rx="5"/>
@@ -271,7 +418,6 @@
           <text x="480" y="95">Switch C</text>
           <text x="480" y="255">Switch D</text>
         </g>
-        <!-- Leaf PCs -->
         <g fill="#F3E8FF" stroke="#6D28D9" stroke-width="1">
           <rect x="20" y="45" width="60" height="28" rx="4"/>
           <rect x="20" y="105" width="60" height="28" rx="4"/>
@@ -321,6 +467,11 @@
       <li><span class="num">1</span><div><strong>Physical</strong>: electrical, mechanical, procedural, and functional specifications for the physical link</div></li>
     </ul>
 
+    <h3>Key Term: Layers</h3>
+    <div class="terms">
+      <div class="term"><strong>Layers</strong><p>The OSI model splits network communication into seven stacked layers. Each layer handles one job and passes data to the layer above or below it.</p></div>
+    </div>
+
     <details>
       <summary>Quick memory aid (top to bottom)</summary>
       <p>All People Seem To Need Data Processing</p>
@@ -358,11 +509,18 @@
   </section>
 
   <section id="datalink">
-    <h2>5. Data Link Layer: MAC Addresses and Switches</h2>
+    <h2>5. Data Link Layer: MAC Addresses, ARP, and Switches</h2>
     <p>The Data Link layer creates, transmits, and receives frames. It handles logical MAC addressing, LLC processing, logical topologies, and media access control.</p>
     <div class="card">
       <p><strong>MAC address:</strong> the hardware address of a network interface card. It is protocol-independent and usually assigned at the factory. Example: <code>00-0C-F1-5E-BE-F2</code></p>
     </div>
+
+    <h3>Key Terms</h3>
+    <div class="terms">
+      <div class="term"><strong>MAC</strong><p>The hardware address burned into a network card. It identifies a device on its local network segment.</p></div>
+      <div class="term"><strong>ARP</strong><p>Address Resolution Protocol. It finds the MAC address that matches a known IP address on the local network.</p></div>
+    </div>
+
     <h3>Data Link Devices</h3>
     <ul>
       <li><strong>Bridges</strong> and <strong>switches</strong> operate at this layer. They are more complex and more expensive than hubs, but they offer advantages.</li>
@@ -371,10 +529,19 @@
   </section>
 
   <section id="network">
-    <h2>6. Network Layer: IP, Routers, and Multilayer Switching</h2>
+    <h2>6. Network Layer: IP, Routing, and Multilayer Switching</h2>
     <p>The Network layer provides connectivity and path selection between two host systems, even when they are on geographically separated networks.</p>
     <div class="card">
       <p><strong>IP address:</strong> the logical address used at this layer. IP addresses are 32 bits long and use a hierarchical addressing scheme. Example: <code>192.168.6.17</code></p>
+    </div>
+
+    <h3>Key Terms</h3>
+    <div class="terms">
+      <div class="term"><strong>IP</strong><p>Internet Protocol. It defines how the network layers of two hosts interact and gives each device a logical address.</p></div>
+      <div class="term"><strong>Private / Public</strong><p>Private addresses (such as 192.168.x.x) work only inside a local network. Public addresses are routable on the Internet.</p></div>
+      <div class="term"><strong>Subnets</strong><p>Smaller networks created by dividing a larger one with a subnet mask. Subnets limit broadcast traffic and improve security.</p></div>
+      <div class="term"><strong>Routing</strong><p>The process of choosing the best path for packets and forwarding them toward their destination network.</p></div>
+      <div class="term"><strong>NAT</strong><p>Network Address Translation. It converts private internal addresses into a public address so many devices can share one Internet connection.</p></div>
     </div>
 
     <h3>Routers</h3>
@@ -393,21 +560,111 @@
   </section>
 
   <section id="transport">
-    <h2>7. Transport Layer, Gateways, and Firewalls</h2>
-
-    <h3>Transport Layer</h3>
+    <h2>7. Transport Layer and Gateways</h2>
     <p>The Transport layer handles reliable and unreliable data transport. It is implemented as either <strong>TCP</strong> (reliable) or <strong>UDP</strong> (unreliable).</p>
+
+    <h3>Key Terms</h3>
+    <div class="terms">
+      <div class="term"><strong>Ports</strong><p>Numbers from 0 to 65535 that identify a specific service on a host. For example, HTTP uses port 80, HTTPS uses 443, and DNS uses 53.</p></div>
+      <div class="term"><strong>TCP</strong><p>Transmission Control Protocol. It is connection-oriented and reliable, and it resends data that is lost.</p></div>
+      <div class="term"><strong>Handshake</strong><p>The setup steps before data flows. TCP uses a three-way handshake (SYN, SYN-ACK, ACK) to open a connection.</p></div>
+      <div class="term"><strong>UDP</strong><p>User Datagram Protocol. It is connectionless and fast, with no guaranteed delivery.</p></div>
+    </div>
+
+    <h3>TCP vs. UDP</h3>
     <div class="example"><strong>Examples:</strong> TCP is used for web browsing and email, where every packet must arrive. UDP is used for video streaming and voice calls, where speed matters more than perfect delivery.</div>
 
     <h3>Gateway</h3>
     <p>A gateway is a combination of hardware and software that connects dissimilar network environments. It performs translations at multiple layers of the OSI model.</p>
     <div class="example"><strong>Example:</strong> a PC network that talks to a Mac network through a gateway that translates between their protocols.</div>
+  </section>
 
-    <h3>Firewall</h3>
-    <p>A firewall is a system or group of systems that manages access between two or more networks, such as the Internet, an inside network, and a DMZ.</p>
+  <section id="services">
+    <h2>8. Application Services and Protocols</h2>
+    <p>These are the protocols that users and applications interact with directly.</p>
+
+    <h3>Key Terms</h3>
+    <div class="terms">
+      <div class="term"><strong>HTTP</strong><p>HyperText Transfer Protocol. It carries web pages between browsers and servers. HTTPS is the encrypted version.</p></div>
+      <div class="term"><strong>DNS</strong><p>Domain Name System. It translates names such as www.ue.edu.ph into IP addresses.</p></div>
+      <div class="term"><strong>DHCP</strong><p>Dynamic Host Configuration Protocol. It automatically assigns IP addresses, subnet masks, and gateways to devices.</p></div>
+      <div class="term"><strong>WebSocket</strong><p>A protocol that starts as an HTTP request and then keeps a two-way connection open, so a server can send live updates.</p></div>
+    </div>
+
+    <div class="example"><strong>Example:</strong> when you open a website, DHCP gives your laptop an address, DNS finds the server's IP, and HTTP requests the page. A chat app may use WebSocket to deliver messages instantly.</div>
+  </section>
+
+  <section id="security">
+    <h2>9. Security and Traffic Management</h2>
+    <p>These devices and protocols protect networks, encrypt traffic, and spread the workload across servers.</p>
+
+    <h3>Key Terms</h3>
+    <div class="terms">
+      <div class="term"><strong>Firewall</strong><p>A system or group of systems that manages access between two or more networks.</p></div>
+      <div class="term"><strong>Reverse Proxy</strong><p>A server placed in front of web servers. It receives client requests and forwards them, hiding the internal servers.</p></div>
+      <div class="term"><strong>Load Balancer</strong><p>A device or service that spreads incoming requests across several servers, so no single server is overloaded.</p></div>
+      <div class="term"><strong>TLS</strong><p>Transport Layer Security. It encrypts data in transit so that others cannot read or change it. It is the basis of HTTPS.</p></div>
+    </div>
+
     <div class="example"><strong>Example:</strong> a company firewall that lets outside users reach its public web server in the DMZ, but blocks them from reaching internal file servers.</div>
   </section>
 
+  <section id="grades">
+    <h2>10. My Grades</h2>
+    <p>Add one entry for each quiz or activity with the add button. Quizzes and activities are each averaged, then weighted. Midterm and final are entered once.</p>
+
+    <form id="gradeForm">
+      <h3 class="part-title">Quizzes (20%) <small>average of all quizzes</small></h3>
+      <div id="quizList" class="entry-list"></div>
+      <button type="button" class="add-btn" data-list="quizList" data-label="Quiz">+ Add quiz</button>
+
+      <h3 class="part-title">Activities (20%) <small>average of all activities</small></h3>
+      <div id="activityList" class="entry-list"></div>
+      <button type="button" class="add-btn" data-list="activityList" data-label="Activity">+ Add activity</button>
+
+      <h3 class="part-title">Midterm Exam (25%)</h3>
+      <div class="entry-row">
+        <span class="entry-label">Midterm</span>
+        <input id="midtermScore" class="score-input" type="number" min="0" step="any" placeholder="Score" required>
+        <span>/</span>
+        <input id="midtermMax" class="score-input" type="number" min="0" step="any" placeholder="Max" required>
+      </div>
+
+      <h3 class="part-title">Final Exam (35%)</h3>
+      <div class="entry-row">
+        <span class="entry-label">Final</span>
+        <input id="finalScore" class="score-input" type="number" min="0" step="any" placeholder="Score" required>
+        <span>/</span>
+        <input id="finalMax" class="score-input" type="number" min="0" step="any" placeholder="Max" required>
+      </div>
+
+      <button id="gradeBtn" class="grade-btn" type="submit">Calculate and save my grades</button>
+    </form>
+    <div id="gradeMsg" role="alert"></div>
+    <div id="gaugeOut" class="gauges"></div>
+    <p class="gauge-legend">Green: 75% and above. Purple: 50% to 74%. Red: below 50%.</p>
+  </section>
+  <section id="profile">
+    <h2>11. My Profile</h2>
+    <div class="card">
+      <p><strong>Name:</strong> <span id="profName"></span></p>
+      <p><strong>Student number:</strong> <span id="profNo"></span></p>
+      <p><strong>Class:</strong> <span id="profClass"></span></p>
+    </div>
+
+    <h3>Change password</h3>
+    <form id="changeForm" autocomplete="off">
+      <div class="entry-row"><span class="entry-label">Current</span>
+        <input id="curPw" class="pw-input" type="password" maxlength="64" required></div>
+      <div class="entry-row"><span class="entry-label">New</span>
+        <input id="newPw" class="pw-input" type="password" maxlength="64" required></div>
+      <div class="entry-row"><span class="entry-label">Confirm</span>
+        <input id="newPw2" class="pw-input" type="password" maxlength="64" required></div>
+      <p class="hint">At least 8 characters, with at least one letter and one number.</p>
+      <button id="changeBtn" class="grade-btn" type="submit">Change password</button>
+    </form>
+    <div id="changeMsg" role="alert"></div>
+  </section>
   <section id="summary">
     <h2>Summary</h2>
     <ul>
@@ -441,8 +698,447 @@
 </main>
 
 <footer>
-  Networking Fundamentals &nbsp;|&nbsp; Prepared by Dr. Jerwin M. Montellano
+  Networking Fundamentals &nbsp;|&nbsp; Prepared by Dr. Jerwin M. Montellano<br>
+  <button id="logoutBtn" type="button">Log out</button>
 </footer>
+</div>
+<script>
+  // ===== SET THIS: paste your Apps Script web app URL (ends in /exec) =====
+  const urlAppscript = "https://script.google.com/macros/s/AKfycbxDPGPyA7SAYtzkiDKPn1URaw6K95h91am3PPx3C0yVBtfLsduk3nCit2A4xWZKr4p8/exec";
 
+  const $ = id => document.getElementById(id);
+  const loginEl = $('login'), appEl = $('app'), welcome = $('welcome');
+  const loginForm = $('loginForm'), loginBtn = $('loginBtn'), loginMsg = $('loginMsg');
+  const studentNoIn = $('studentNo'), pwWrap = $('pwWrap'), pwIn = $('password');
+  const confirmWrap = $('confirmWrap'), pw2In = $('password2'), backBtn = $('backBtn');
+  const forgotHint = $('forgotHint'), forceForm = $('forceForm');
+  let mode = 'check';        // check | login | create | force
+  let tempPassword = '';
+  let jsonpCounter = 0;
+
+  // Sends a request with a script tag (JSONP). Browsers allow this across sites.
+  function sendToServer(payload) {
+    if (!urlAppscript) return Promise.reject(new Error('NO_URL'));
+    return new Promise((resolve, reject) => {
+      const cb = 'nfCb' + (++jsonpCounter) + '_' + Date.now();
+      const params = new URLSearchParams({ api: '1', callback: cb });
+      Object.entries(payload).forEach(([k, v]) => params.append(k, v == null ? '' : String(v)));
+      const script = document.createElement('script');
+      let timer;
+      const cleanup = () => { clearTimeout(timer); delete window[cb]; script.remove(); };
+      window[cb] = data => { cleanup(); resolve(data); };
+      script.onerror = () => { cleanup(); reject(new Error('network')); };
+      timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 15000);
+      script.src = urlAppscript + '?' + params.toString();
+      document.body.appendChild(script);
+    });
+  }
+
+  // Runs one request and turns any failure into { ok:false, error }
+  async function call(payload, button) {
+    if (button) button.disabled = true;
+    try {
+      return await sendToServer(payload);
+    } catch (err) {
+      return { ok: false, error: 'Could not reach the server. Check your connection and try again.' };
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  function pwProblem(pw) {
+    if (pw.length < 8) return 'Password must be at least 8 characters.';
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password must include at least one letter and one number.';
+    return '';
+  }
+
+  function session() {
+    return {
+      no: sessionStorage.getItem('studentNo'),
+      token: sessionStorage.getItem('studentToken'),
+      name: sessionStorage.getItem('studentName'),
+      cls: sessionStorage.getItem('studentClass')
+    };
+  }
+
+  function saveSession(res, no) {
+    sessionStorage.setItem('studentNo', no);
+    sessionStorage.setItem('studentToken', res.token);
+    sessionStorage.setItem('studentName', res.name || '');
+    sessionStorage.setItem('studentClass', res.className || '');
+  }
+
+  function clearSession() {
+    ['studentNo', 'studentToken', 'studentName', 'studentClass', 'studentMustChange']
+      .forEach(k => sessionStorage.removeItem(k));
+  }
+
+  function expiredSession() {
+    clearSession();
+    location.reload();
+  }
+
+  function unlock() {
+    const s = session();
+    loginEl.hidden = true;
+    appEl.hidden = false;
+    welcome.textContent = s.name ? 'Logged in as ' + s.name + (s.cls ? ' (' + s.cls + ')' : '') : '';
+    $('profName').textContent = s.name || '';
+    $('profNo').textContent = s.no || '';
+    $('profClass').textContent = s.cls || '';
+  }
+
+  function setMode(m) {
+    mode = m;
+    loginMsg.textContent = '';
+    loginForm.hidden = m === 'force';
+    forceForm.hidden = m !== 'force';
+    pwWrap.hidden = !(m === 'login' || m === 'create');
+    confirmWrap.hidden = m !== 'create';
+    backBtn.hidden = m === 'check' || m === 'force';
+    forgotHint.hidden = m !== 'login';
+    studentNoIn.readOnly = m !== 'check';
+    loginBtn.textContent = m === 'check' ? 'Continue' : (m === 'create' ? 'Create password' : 'Log in');
+  }
+
+  backBtn.addEventListener('click', () => {
+    setMode('check');
+    pwIn.value = '';
+    pw2In.value = '';
+    studentNoIn.focus();
+  });
+
+  // Login page: step 1 checks the student number, step 2 logs in or creates a password
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!urlAppscript) {
+      loginMsg.textContent = 'Setup needed: the Apps Script URL has not been added yet.';
+      return;
+    }
+    const no = studentNoIn.value.trim();
+
+    if (mode === 'check') {
+      if (!/^[0-9-]{6,20}$/.test(no)) {
+        loginMsg.textContent = 'Please enter a valid student number (numbers and dashes only).';
+        return;
+      }
+      const res = await call({ action: 'check', studentNo: no }, loginBtn);
+      if (!res.ok) { loginMsg.textContent = res.error || 'Could not check this number.'; return; }
+      setMode(res.exists ? 'login' : 'create');
+      if (!res.exists) loginMsg.textContent = 'First time here? Create a password for your account.';
+      pwIn.focus();
+      return;
+    }
+
+    if (mode === 'login') {
+      const pw = pwIn.value;
+      if (!pw) { loginMsg.textContent = 'Enter your password.'; return; }
+      loginMsg.textContent = 'Checking...';
+      const res = await call({ action: 'login', studentNo: no, password: pw, userAgent: navigator.userAgent }, loginBtn);
+      pwIn.value = '';
+      if (!res.ok) {
+        loginMsg.textContent = res.error || 'Login failed.';
+        if (res.needCreate) setMode('create');
+        return;
+      }
+      saveSession(res, no);
+      if (res.mustChange) {
+        sessionStorage.setItem('studentMustChange', '1');
+        tempPassword = pw;
+        setMode('force');
+        return;
+      }
+      loginMsg.textContent = '';
+      unlock();
+      return;
+    }
+
+    if (mode === 'create') {
+      const pw = pwIn.value, pw2 = pw2In.value;
+      const problem = pwProblem(pw);
+      if (problem) { loginMsg.textContent = problem; return; }
+      if (pw !== pw2) { loginMsg.textContent = 'The passwords do not match.'; return; }
+      loginMsg.textContent = 'Creating your password...';
+      const res = await call({ action: 'create', studentNo: no, password: pw, userAgent: navigator.userAgent }, loginBtn);
+      pwIn.value = '';
+      pw2In.value = '';
+      if (!res.ok) {
+        loginMsg.textContent = res.error || 'Could not create the password.';
+        return;
+      }
+      saveSession(res, no);
+      loginMsg.textContent = '';
+      unlock();
+    }
+  });
+
+  // Forced password change after a professor reset
+  forceForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const np = $('forceNew').value, np2 = $('forceNew2').value;
+    const msg = $('forceMsg');
+    const problem = pwProblem(np);
+    if (problem) { msg.textContent = problem; return; }
+    if (np !== np2) { msg.textContent = 'The passwords do not match.'; return; }
+    if (np === tempPassword) { msg.textContent = 'Choose a password different from the temporary one.'; return; }
+    const res = await call({
+      action: 'changepw', token: session().token,
+      oldPassword: tempPassword, newPassword: np
+    }, $('forceBtn'));
+    if (res.expired) { expiredSession(); return; }
+    if (!res.ok) { msg.textContent = res.error || 'Could not save the password.'; return; }
+    sessionStorage.setItem('studentToken', res.token);
+    sessionStorage.removeItem('studentMustChange');
+    tempPassword = '';
+    $('forceNew').value = '';
+    $('forceNew2').value = '';
+    msg.textContent = '';
+    unlock();
+  });
+
+  // Keep the student logged in for this browser tab
+  setMode('check');
+  if (sessionStorage.getItem('studentMustChange')) clearSession();
+  if (session().token) {
+    unlock();
+  } else if (!urlAppscript) {
+    loginMsg.textContent = 'Setup needed: the Apps Script URL has not been added yet.';
+  }
+
+  // Log each section the student opens from the navigation bar
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      const s = session();
+      if (s.token && urlAppscript) {
+        sendToServer({
+          action: 'visit',
+          token: s.token,
+          section: link.textContent.trim(),
+          userAgent: navigator.userAgent
+        }).catch(() => {});
+      }
+    });
+  });
+
+  // Change password from the profile section
+  $('changeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('changeMsg');
+    const cur = $('curPw').value, np = $('newPw').value, np2 = $('newPw2').value;
+    const problem = pwProblem(np);
+    msg.style.color = '#B91C1C';
+    if (problem) { msg.textContent = problem; return; }
+    if (np !== np2) { msg.textContent = 'The new passwords do not match.'; return; }
+    if (np === cur) { msg.textContent = 'Choose a password different from the current one.'; return; }
+
+    const res = await call({
+      action: 'changepw', token: session().token,
+      oldPassword: cur, newPassword: np
+    }, $('changeBtn'));
+    if (res.expired) { expiredSession(); return; }
+    if (!res.ok) { msg.textContent = res.error || 'Could not change the password.'; return; }
+    sessionStorage.setItem('studentToken', res.token);
+    $('changeForm').reset();
+    msg.style.color = '#3F6212';
+    msg.textContent = 'Password changed.';
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    clearSession();
+    location.reload();
+  });
+
+  // ===== GRADES =====
+  const GRADE_WEIGHTS = { quiz: 0.20, activity: 0.20, midterm: 0.25, final: 0.35 };
+  const GRADE_PARTS = [
+    { key: 'quiz', label: 'Quizzes' },
+    { key: 'activity', label: 'Activities' },
+    { key: 'midterm', label: 'Midterm' },
+    { key: 'final', label: 'Final Exam' }
+  ];
+
+  function gaugeSVG(pct, label) {
+    const p = Math.max(0, Math.min(100, pct));
+    const color = p >= 75 ? '#84CC16' : p >= 50 ? '#6D28D9' : '#DC2626';
+    const arc = 'M 20 80 A 60 60 0 0 1 140 80';
+    return `<svg viewBox="0 0 160 100" role="img" aria-label="${label}: ${p.toFixed(1)} percent">
+      <path d="${arc}" fill="none" stroke="#F3E8FF" stroke-width="14" stroke-linecap="round"/>
+      <path d="${arc}" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"
+            pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - p}"/>
+      <text x="80" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#1E293B">${p.toFixed(1)}%</text>
+      <text x="80" y="94" text-anchor="middle" font-size="11" fill="#64748B">${label}</text>
+    </svg>`;
+  }
+
+  function renderGauges(percents, overall) {
+    let html = '';
+    GRADE_PARTS.forEach(part => {
+      html += `<div class="gauge-card">${gaugeSVG(percents[part.key], part.label)}</div>`;
+    });
+    html += `<div class="gauge-card overall">${gaugeSVG(overall, 'Overall Grade')}</div>`;
+    $('gaugeOut').innerHTML = html;
+  }
+
+  function addEntry(listId, label) {
+    const list = document.getElementById(listId);
+    const row = document.createElement('div');
+    row.className = 'entry-row';
+    row.innerHTML = `
+      <span class="entry-label"></span>
+      <input class="score-input" type="number" min="0" step="any" placeholder="Score" required>
+      <span>/</span>
+      <input class="score-input" type="number" min="0" step="any" placeholder="Max" required>
+      <button type="button" class="remove-btn" title="Remove">&times;</button>`;
+    row.querySelector('.remove-btn').addEventListener('click', () => {
+      row.remove();
+      renumber(list, label);
+    });
+    list.appendChild(row);
+    renumber(list, label);
+  }
+
+  function renumber(list, label) {
+    [...list.children].forEach((row, i) => {
+      row.querySelector('.entry-label').textContent = label + ' ' + (i + 1);
+    });
+  }
+
+  function listAverage(listId, label) {
+    const rows = [...document.getElementById(listId).children];
+    if (rows.length === 0) {
+      return { error: 'Add at least one ' + label.toLowerCase() + '.' };
+    }
+    const values = [];
+    for (const row of rows) {
+      const [s, m] = row.querySelectorAll('input');
+      const score = parseFloat(s.value);
+      const max = parseFloat(m.value);
+      if (isNaN(score) || isNaN(max) || max <= 0 || score < 0 || score > max) {
+        return { error: 'Check each ' + label.toLowerCase() + ': the score must be between 0 and the max, and the max must be above 0.' };
+      }
+      values.push((score / max) * 100);
+    }
+    return { value: values.reduce((a, b) => a + b, 0) / values.length };
+  }
+
+  function readPercent(key) {
+    const score = parseFloat(document.getElementById(key + 'Score').value);
+    const max = parseFloat(document.getElementById(key + 'Max').value);
+    if (isNaN(score) || isNaN(max) || max <= 0 || score < 0 || score > max) return null;
+    return (score / max) * 100;
+  }
+
+  addEntry('quizList', 'Quiz');
+  addEntry('activityList', 'Activity');
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => addEntry(btn.dataset.list, btn.dataset.label));
+  });
+
+  const gradeForm = document.getElementById('gradeForm');
+  const gradeMsg = document.getElementById('gradeMsg');
+  const gradeBtn = document.getElementById('gradeBtn');
+
+  gradeForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    gradeMsg.textContent = '';
+    const percents = {};
+
+    const quiz = listAverage('quizList', 'Quiz');
+    if (quiz.error) { gradeMsg.textContent = quiz.error; return; }
+    percents.quiz = quiz.value;
+
+    const activity = listAverage('activityList', 'Activity');
+    if (activity.error) { gradeMsg.textContent = activity.error; return; }
+    percents.activity = activity.value;
+
+    for (const key of ['midterm', 'final']) {
+      const p = readPercent(key);
+      if (p === null) {
+        gradeMsg.textContent = 'Check the ' + (key === 'midterm' ? 'Midterm' : 'Final Exam') +
+          ' scores: the score must be between 0 and the max, and the max must be above 0.';
+        return;
+      }
+      percents[key] = p;
+    }
+
+    const overall = GRADE_PARTS.reduce((sum, part) =>
+      sum + percents[part.key] * GRADE_WEIGHTS[part.key], 0);
+    renderGauges(percents, overall);
+
+    const s = session();
+    if (!urlAppscript || !s.token) {
+      gradeMsg.textContent = 'Grades shown, but not saved. Check the setup or log in again.';
+      return;
+    }
+
+    gradeMsg.textContent = 'Saving...';
+    const result = await call({
+      action: 'grades',
+      token: s.token,
+      quiz: percents.quiz.toFixed(2),
+      activity: percents.activity.toFixed(2),
+      midterm: percents.midterm.toFixed(2),
+      final: percents.final.toFixed(2),
+      overall: overall.toFixed(2),
+      userAgent: navigator.userAgent
+    }, gradeBtn);
+
+    if (result.expired) { expiredSession(); return; }
+    gradeMsg.textContent = result.ok ? 'Grades saved.' : (result.error || 'Could not save grades.');
+  });
+    // ===== MOBILE MENU =====
+  (function () {
+    const nav = document.querySelector('nav');
+    const toggle = document.getElementById('menuToggle');
+    const iconOpen = toggle.innerHTML;
+    const iconClose = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.innerHTML = open ? iconClose : iconOpen;
+    }
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+
+    // Close the menu after a section is chosen
+    nav.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    // Close the menu if the screen gets wider and it was open
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 700) setOpen(false);
+    });
+  })();  // ===== MOBILE MENU =====
+  (function () {
+    const nav = document.querySelector('nav');
+    const toggle = document.getElementById('menuToggle');
+    const iconOpen = toggle.innerHTML;
+    const iconClose = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.innerHTML = open ? iconClose : iconOpen;
+    }
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+
+    // Close the menu after a section is chosen
+    nav.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    // Close the menu if the screen gets wider and it was open
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 700) setOpen(false);
+    });
+  })();
+</script>
 </body>
 </html>
