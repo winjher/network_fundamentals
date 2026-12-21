@@ -1112,33 +1112,7 @@
     window.addEventListener('resize', () => {
       if (window.innerWidth > 700) setOpen(false);
     });
-  })();  // ===== MOBILE MENU =====
-  (function () {
-    const nav = document.querySelector('nav');
-    const toggle = document.getElementById('menuToggle');
-    const iconOpen = toggle.innerHTML;
-    const iconClose = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-      '<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
-
-    function setOpen(open) {
-      nav.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      toggle.innerHTML = open ? iconClose : iconOpen;
-    }
-
-    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
-
-    // Close the menu after a section is chosen
-    nav.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => setOpen(false));
-    });
-
-    // Close the menu if the screen gets wider and it was open
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 700) setOpen(false);
-    });
-  })();
-</script>
+  })(); 
+  </script>
 </body>
 </html>
