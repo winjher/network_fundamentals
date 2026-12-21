@@ -184,7 +184,7 @@
     .pw-input { width: 220px; padding: 0.4rem 0.5rem; font-size: 0.95rem; border: 1.5px solid var(--lav-border); border-radius: 6px; }
     .pw-input:focus { outline: 2px solid var(--lime); border-color: var(--lav); }
     [hidden] { display: none !important; }
-     /* Course menu */
+        /* Course menu */
     nav { display: block; position: sticky; top: 0; z-index: 10; background: var(--lav); padding: 0.6rem 1rem; }
     .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #fff; }
     .nav-title { font-weight: 700; font-size: 1rem; line-height: 1.25; }
@@ -683,28 +683,7 @@
     <div id="gaugeOut" class="gauges"></div>
     <p class="gauge-legend">Green: 75% and above. Purple: 50% to 74%. Red: below 50%.</p>
   </section>
-  <section id="profile">
-    <h2>11. My Profile</h2>
-    <div class="card">
-      <p><strong>Name:</strong> <span id="profName"></span></p>
-      <p><strong>Student number:</strong> <span id="profNo"></span></p>
-      <p><strong>Class:</strong> <span id="profClass"></span></p>
-    </div>
-
-    <h3>Change password</h3>
-    <form id="changeForm" autocomplete="off">
-      <div class="entry-row"><span class="entry-label">Current</span>
-        <input id="curPw" class="pw-input" type="password" maxlength="64" required></div>
-      <div class="entry-row"><span class="entry-label">New</span>
-        <input id="newPw" class="pw-input" type="password" maxlength="64" required></div>
-      <div class="entry-row"><span class="entry-label">Confirm</span>
-        <input id="newPw2" class="pw-input" type="password" maxlength="64" required></div>
-      <p class="hint">At least 8 characters, with at least one letter and one number.</p>
-      <button id="changeBtn" class="grade-btn" type="submit">Change password</button>
-    </form>
-    <div id="changeMsg" role="alert"></div>
-  </section>
-    <section id="mod-ip">
+      <section id="mod-ip">
     <h2>02. IP Addressing &amp; Subnetting</h2>
     <div class="card"><p class="mod-placeholder">Content coming soon. Topics: IPv4 addressing, subnet masks, CIDR, subnetting, and IPv6 basics.</p></div>
   </section>
@@ -757,7 +736,29 @@
   </section>
 
 </main>
+<main>
+  <section id="profile">
+    <h2>11. My Profile</h2>
+    <div class="card">
+      <p><strong>Name:</strong> <span id="profName"></span></p>
+      <p><strong>Student number:</strong> <span id="profNo"></span></p>
+      <p><strong>Class:</strong> <span id="profClass"></span></p>
+    </div>
 
+    <h3>Change password</h3>
+    <form id="changeForm" autocomplete="off">
+      <div class="entry-row"><span class="entry-label">Current</span>
+        <input id="curPw" class="pw-input" type="password" maxlength="64" required></div>
+      <div class="entry-row"><span class="entry-label">New</span>
+        <input id="newPw" class="pw-input" type="password" maxlength="64" required></div>
+      <div class="entry-row"><span class="entry-label">Confirm</span>
+        <input id="newPw2" class="pw-input" type="password" maxlength="64" required></div>
+      <p class="hint">At least 8 characters, with at least one letter and one number.</p>
+      <button id="changeBtn" class="grade-btn" type="submit">Change password</button>
+    </form>
+    <div id="changeMsg" role="alert"></div>
+  </section>
+</main>
 <footer>
   Networking Fundamentals &nbsp;|&nbsp; Prepared by Dr. Jerwin M. Montellano<br>
   <button id="logoutBtn" type="button">Log out</button>
@@ -1168,6 +1169,21 @@
     nav.querySelectorAll('.nav-panel a').forEach(link => {
       link.addEventListener('click', () => setOpen(false));
     });
+  })();
+    // ===== PROFILE PAGE SWITCH =====
+  (function () {
+    const courseMain = document.querySelector('main:not(#profilePage)');
+    const profilePage = document.getElementById('profilePage');
+
+    function showProfile() {
+      const onProfile = location.hash === '#profile';
+      profilePage.hidden = !onProfile;
+      courseMain.hidden = onProfile;
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', showProfile);
+    showProfile();
   })();
 </script>
 </body>
