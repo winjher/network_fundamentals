@@ -683,11 +683,163 @@
     <div id="gaugeOut" class="gauges"></div>
     <p class="gauge-legend">Green: 75% and above. Purple: 50% to 74%. Red: below 50%.</p>
   </section>
-      <section id="mod-ip">
+  <section id="mod-ip">
     <h2>02. IP Addressing &amp; Subnetting</h2>
-    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: IPv4 addressing, subnet masks, CIDR, subnetting, and IPv6 basics.</p></div>
-  </section>
+    <p>This module covers how addresses are written and divided, how IPv4 is organized into classes and subnets, how devices get addresses, and how IPv6 replaces IPv4.</p>
 
+    <h3>2.1 Number Systems</h3>
+    <p>Computers store addresses in binary (base 2). People read them in decimal (base 10) and sometimes hexadecimal (base 16), which is shorter.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>System</th><th>Base</th><th>Digits</th><th>Example</th></tr>
+      <tr><td>Decimal</td><td>10</td><td>0–9</td><td>192</td></tr>
+      <tr><td>Binary</td><td>2</td><td>0, 1</td><td>11000000</td></tr>
+      <tr><td>Hexadecimal</td><td>16</td><td>0–9, A–F</td><td>C0</td></tr>
+    </table>
+    </div>
+
+    <h3>Number Systems Conversion</h3>
+    <div class="example"><strong>Decimal to binary:</strong> 192 = 128 + 64. Binary place values are 128, 64, 32, 16, 8, 4, 2, 1. Set the 128 and 64 bits to 1: <code>11000000</code>.</div>
+    <div class="example"><strong>Binary to decimal:</strong> <code>10101000</code> = 128 + 32 + 8 = 168.</div>
+    <div class="example"><strong>Decimal to hexadecimal:</strong> 192 = 12 × 16 + 0, so the hex value is C0 (C = 12).</div>
+
+    <h3>2.2 IP Addressing Introduction</h3>
+    <div class="card">
+      <p>An IPv4 address is 32 bits, written as four octets of 8 bits each, such as <code>192.168.6.17</code>. Each device on a network needs a unique IP address. The address has two parts: the network portion (which network the device is on) and the host portion (which device it is).</p>
+    </div>
+    <div class="example"><strong>Example:</strong> in <code>192.168.6.17</code> with mask <code>255.255.255.0</code>, the network is <code>192.168.6.0</code> and the host is <code>17</code>.</div>
+
+    <h3>2.3 IP Address Classes</h3>
+    <table>
+      <tr><th>Class</th><th>First Octet</th><th>Default Mask</th><th>Network / Host Bits</th><th>Hosts per Network</th><th>Typical Use</th></tr>
+      <tr><td><strong>A</strong></td><td>1–126</td><td>255.0.0.0</td><td>8 / 24</td><td>16,777,214</td><td>Large organizations, ISPs</td></tr>
+      <tr><td><strong>B</strong></td><td>128–191</td><td>255.255.0.0</td><td>16 / 16</td><td>65,534</td><td>Medium networks, universities</td></tr>
+      <tr><td><strong>C</strong></td><td>192–223</td><td>255.255.255.0</td><td>24 / 8</td><td>254</td><td>Small offices, small businesses</td></tr>
+      <tr><td><strong>D</strong></td><td>224–239</td><td>N/A</td><td>–</td><td>–</td><td>Multicast (video, online meetings)</td></tr>
+      <tr><td><strong>E</strong></td><td>240–255</td><td>N/A</td><td>–</td><td>–</td><td>Experimental and research</td></tr>
+    </table>
+    <div class="example"><strong>Example:</strong> <code>172.16.30.5</code> starts with 172, which is in the range 128–191, so it is a Class B address with default mask 255.255.0.0.</div>
+
+    <h3>2.4 IP Address Default Mask</h3>
+    <p>The subnet mask marks which bits are network bits (1s) and which are host bits (0s). Each class has a default mask, but subnetting can change it.</p>
+    <div class="example"><strong>Example:</strong> mask <code>255.255.255.0</code> in binary is 24 ones followed by 8 zeros, so the first 24 bits are the network and the last 8 bits are hosts. This is written as <code>/24</code>.</div>
+
+    <h3>2.5 Network and Broadcast Addresses</h3>
+    <div class="terms">
+      <div class="term"><strong>Network address</strong><p>All host bits set to 0. It identifies the network itself and cannot be assigned to a device.</p></div>
+      <div class="term"><strong>Broadcast address</strong><p>All host bits set to 1. It reaches every device on the network and cannot be assigned to a device.</p></div>
+    </div>
+    <div class="example"><strong>Example:</strong> in the network <code>192.168.6.0/24</code>, the network address is <code>192.168.6.0</code> and the broadcast address is <code>192.168.6.255</code>. The usable hosts run from <code>192.168.6.1</code> to <code>192.168.6.254</code>.</div>
+
+    <h3>2.6 Number of Hosts</h3>
+    <p>The number of usable hosts is 2<sup>h</sup> − 2, where h is the number of host bits. The −2 removes the network and broadcast addresses.</p>
+    <div class="example"><strong>Example:</strong> a /24 network has 8 host bits, so 2<sup>8</sup> − 2 = 254 usable hosts. A /16 network has 16 host bits, so 2<sup>16</sup> − 2 = 65,534.</div>
+
+    <h3>2.7 Subnetting</h3>
+    <p>Subnetting divides one network into smaller networks by borrowing host bits. Each subnet has its own network and broadcast addresses, which reduces broadcast traffic and improves security. The number of subnets is 2<sup>s</sup>, where s is the number of borrowed bits.</p>
+    <div class="example"><strong>Example:</strong> divide <code>192.168.10.0/24</code> into four subnets by borrowing 2 bits, giving <code>/26</code> (mask 255.255.255.192):</p>
+    <table class="small">
+      <tr><th>Subnet</th><th>Network</th><th>Usable Hosts</th><th>Broadcast</th></tr>
+      <tr><td>1</td><td>192.168.10.0</td><td>192.168.10.1 – .62</td><td>192.168.10.63</td></tr>
+      <tr><td>2</td><td>192.168.10.64</td><td>192.168.10.65 – .126</td><td>192.168.10.127</td></tr>
+      <tr><td>3</td><td>192.168.10.128</td><td>192.168.10.129 – .190</td><td>192.168.10.191</td></tr>
+      <tr><td>4</td><td>192.168.10.192</td><td>192.168.10.193 – .254</td><td>192.168.10.255</td></tr>
+    </table>
+    <p>Each subnet has 2<sup>6</sup> − 2 = 62 usable hosts. The block size is 64, so the networks start at .0, .64, .128, and .192.</p>
+    </div>
+
+    <h3>2.8 Packet Tracer Simulation: IPv4 and IPv6 Addressing</h3>
+    <p>This simulation connects two LANs through one router. Each LAN is a different subnet (IPv4) and a different IPv6 prefix, and the router connects them.</p>
+    <div class="topo">
+      <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Packet Tracer simulation of IPv4 and IPv6 addressing on two LANs connected by a router">
+        <rect x="0" y="0" width="640" height="250" fill="#fff"/>
+        <text x="320" y="20" font-size="14" text-anchor="middle" fill="#1E293B" font-weight="bold">Packet Tracer: IPv4 and IPv6 on a routed network</text>
+        <text x="130" y="44" font-size="11" text-anchor="middle" fill="#6D28D9" font-weight="bold">Network A: 192.168.10.0/26 | 2001:db8:acad:1::/64</text>
+        <text x="510" y="44" font-size="11" text-anchor="middle" fill="#6D28D9" font-weight="bold">Network B: 192.168.10.64/26 | 2001:db8:acad:2::/64</text>
+        <g stroke="#84CC16" stroke-width="3">
+          <line x1="140" y1="145" x2="190" y2="152"/>
+          <line x1="270" y1="152" x2="300" y2="140"/>
+          <line x1="390" y1="140" x2="410" y2="152"/>
+          <line x1="490" y1="152" x2="500" y2="145"/>
+        </g>
+        <rect x="20" y="110" width="120" height="70" rx="6" fill="#F3E8FF" stroke="#6D28D9" stroke-width="1.5"/>
+        <text x="80" y="128" font-size="12" text-anchor="middle" fill="#6D28D9" font-weight="bold">PC1</text>
+        <text x="80" y="145" font-size="10" text-anchor="middle" fill="#1E293B">192.168.10.10/26</text>
+        <text x="80" y="160" font-size="9" text-anchor="middle" fill="#1E293B">2001:db8:acad:1::10/64</text>
+        <text x="80" y="174" font-size="9" text-anchor="middle" fill="#64748B">GW 192.168.10.1</text>
+        <rect x="190" y="135" width="80" height="34" rx="5" fill="#84CC16"/>
+        <text x="230" y="156" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="bold">S1</text>
+        <rect x="300" y="100" width="90" height="70" rx="6" fill="#6D28D9"/>
+        <text x="345" y="122" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">R1</text>
+        <text x="345" y="139" font-size="9" text-anchor="middle" fill="#fff">Gi0/0 .10.1</text>
+        <text x="345" y="153" font-size="9" text-anchor="middle" fill="#fff">Gi0/1 .10.65</text>
+        <text x="345" y="167" font-size="9" text-anchor="middle" fill="#fff">IPv6 gateways</text>
+        <rect x="410" y="135" width="80" height="34" rx="5" fill="#84CC16"/>
+        <text x="450" y="156" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="bold">S2</text>
+        <rect x="500" y="110" width="120" height="70" rx="6" fill="#F3E8FF" stroke="#6D28D9" stroke-width="1.5"/>
+        <text x="560" y="128" font-size="12" text-anchor="middle" fill="#6D28D9" font-weight="bold">PC2</text>
+        <text x="560" y="145" font-size="10" text-anchor="middle" fill="#1E293B">192.168.10.70/26</text>
+        <text x="560" y="160" font-size="9" text-anchor="middle" fill="#1E293B">2001:db8:acad:2::70/64</text>
+        <text x="560" y="174" font-size="9" text-anchor="middle" fill="#64748B">GW 192.168.10.65</text>
+        <text x="320" y="230" font-size="12" text-anchor="middle" fill="#64748B">PC1 and PC2 reach each other only through R1 (inter-network routing)</text>
+      </svg>
+      <p>Configure the addresses as shown, then test with ping.</p>
+      <pre style="background:var(--lav-soft);padding:0.8rem;border-radius:8px;overflow-x:auto;font-size:0.85rem;">R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.10.1 255.255.255.192
+R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# interface g0/1
+R1(config-if)# ip address 192.168.10.65 255.255.255.192
+R1(config-if)# ipv6 address 2001:db8:acad:2::1/64
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# ipv6 unicast-routing</pre>
+      <p><strong>Test:</strong> from PC1, run <code>ping 192.168.10.70</code> (IPv4) and <code>ping 2001:db8:acad:2::70</code> (IPv6). Both should reply. Use <code>show ip interface brief</code> and <code>show ipv6 interface brief</code> on R1 to verify.</p>
+    </div>
+
+    <h3>2.9 DHCP and Static IP Addressing</h3>
+    <div class="terms">
+      <div class="term"><strong>Static IP</strong><p>An administrator types the address, mask, gateway, and DNS on each device. Used for servers, printers, and routers, which need a fixed address.</p></div>
+      <div class="term"><strong>DHCP</strong><p>A DHCP server leases addresses to devices automatically. Used for laptops and phones, which move between networks.</p></div>
+    </div>
+    <div class="example"><strong>Example:</strong> the school's file server is static at <code>192.168.10.5</code> so that users always reach it at the same address. Student laptops get addresses from DHCP in the range <code>192.168.10.20</code> to <code>192.168.10.50</code>.</div>
+
+    <h3>2.10 IPv6 Addressing</h3>
+    <p>IPv6 was created because IPv4's 32-bit space (about 4.3 billion addresses) is nearly used up. IPv6 uses 128 bits, written as eight groups of four hexadecimal digits.</p>
+
+    <h3>IPv6 Introduction and Features</h3>
+    <ul>
+      <li><strong>Huge address space:</strong> 2<sup>128</sup> addresses, enough for every device.</li>
+      <li><strong>No broadcast:</strong> IPv6 uses multicast and anycast instead.</li>
+      <li><strong>Simpler header:</strong> fewer fields make routing faster.</li>
+      <li><strong>Automatic configuration:</strong> devices can build their own addresses from the router's advertisement (SLAAC), without DHCP.</li>
+      <li><strong>No NAT needed:</strong> every device can have a globally unique address.</li>
+    </ul>
+
+    <h3>IPv6 Addressing and Compression</h3>
+    <div class="example"><strong>Full form:</strong> <code>2001:0db8:0000:0000:0000:0000:0000:0001</code></div>
+    <div class="example"><strong>Compressed:</strong> remove leading zeros in each group, then replace one run of all-zero groups with <code>::</code>. The address above becomes <code>2001:db8::1</code>.</div>
+
+    <h3>IPv6 Prefix Length</h3>
+    <p>The prefix length works like IPv4's mask. The usual LAN prefix is <code>/64</code>, which gives the first 64 bits to the network and the last 64 bits to hosts.</p>
+    <div class="example"><strong>Example:</strong> <code>2001:db8:acad:1::/64</code> is one network, and <code>2001:db8:acad:1::10/64</code> is host 10 on it.</div>
+
+    <h3>Global Unicast IPv6 Addresses</h3>
+    <p>Routable on the Internet. They come from the range <code>2000::/3</code>.</p>
+    <div class="example"><strong>Example:</strong> <code>2001:db8:acad:1::10</code> (the 2001:db8 prefix is reserved for documentation and examples).</div>
+
+    <h3>Link-Local Addresses</h3>
+    <p>Automatically created on every IPv6 interface and used only on the local link, such as the link between a PC and its gateway. They come from <code>FE80::/10</code>.</p>
+    <div class="example"><strong>Example:</strong> <code>fe80::1</code> on the router interface can serve as the default gateway for the hosts on that link.</div>
+
+    <h3>Multicast IPv6 Addresses</h3>
+    <p>Sent to a group of devices. They come from <code>FF00::/8</code>.</p>
+    <div class="example"><strong>Example:</strong> <code>ff02::1</code> means "all nodes on this link," and <code>ff02::2</code> means "all routers on this link."</div>
+
+    <h3>IPv6 Addressing Using Cisco Packet Tracer</h3>
+    <p>The simulation in section 2.8 shows the steps: set the IPv6 address on each router interface with <code>ipv6 address</code>, enable routing with <code>ipv6 unicast-routing</code>, set each PC's IPv6 address and gateway, then test with <code>ping</code>.</p>
+  </section>
   <section id="mod-switching">
     <h2>03. Switching &amp; VLANs</h2>
     <div class="card"><p class="mod-placeholder">Content coming soon. Topics: switch operation, VLANs, access and trunk ports, and inter-VLAN routing.</p></div>
