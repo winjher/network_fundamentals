@@ -189,19 +189,43 @@
       display: none; background: none; border: 1.5px solid rgba(255, 255, 255, 0.7);
       color: #fff; border-radius: 8px; padding: 0.35rem 0.6rem; cursor: pointer; line-height: 0;
     }
-    .menu-toggle svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: center; }
-
-    @media (max-width: 700px) {
-      nav { justify-content: space-between; align-items: center; padding: 0.6rem 1rem; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none; width: 100%; flex-direction: column; align-items: stretch;
-        gap: 0.2rem; padding-top: 0.6rem;
-      }
-      nav.open .nav-links { display: flex; }
-      nav .nav-links a { display: block; padding: 0.55rem 0.7rem; font-size: 0.95rem; }
+        /* Course menu */
+    nav { display: block; position: sticky; top: 0; z-index: 10; background: var(--lav); padding: 0.6rem 1rem; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #fff; }
+    .nav-title { font-weight: 700; font-size: 1rem; line-height: 1.25; }
+    .nav-title small { display: block; font-weight: 400; font-size: 0.78rem; opacity: 0.9; }
+    .menu-toggle {
+      background: none; border: 1.5px solid rgba(255, 255, 255, 0.7); color: #fff;
+      border-radius: 8px; padding: 0.35rem 0.6rem; cursor: pointer; line-height: 0; flex-shrink: 0;
     }
+    .menu-toggle svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+
+    .nav-panel {
+      display: none; margin-top: 0.6rem; max-height: 70vh; overflow-y: auto;
+      background: #fff; border-radius: 12px; padding: 0.4rem 0.6rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    nav.open .nav-panel { display: block; }
+
+    .nav-panel .mod-group { border-top: 1px solid var(--lav-border); }
+    .nav-panel .mod-group:first-child { border-top: none; }
+    .nav-panel .mod-group summary,
+    .nav-panel .mod-single,
+    .nav-panel .nav-profile {
+      display: flex; align-items: center; gap: 0.6rem; list-style: none; cursor: pointer;
+      padding: 0.6rem 0.5rem; font-weight: 700; color: var(--lav); font-size: 0.95rem;
+    }
+    .nav-panel .mod-group summary::-webkit-details-marker { display: none; }
+    .nav-panel .mod-single { border-top: 1px solid var(--lav-border); }
+    .nav-panel .nav-profile { border-top: 2px solid var(--lime); margin-top: 0.3rem; }
+    .nav-panel .mod-group ul { list-style: none; padding: 0 0 0.5rem 2.2rem; margin: 0; }
+    .nav-panel a { display: block; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 0.4rem 0.5rem; border-radius: 6px; }
+    .nav-panel a:hover { background: var(--lime-soft); color: var(--ink); }
+    .mod-num {
+      background: var(--lav); color: #fff; border-radius: 6px; padding: 0.1rem 0.45rem;
+      font-size: 0.78rem; min-width: 2.2rem; text-align: center;
+    }
+    .mod-placeholder { color: var(--muted); font-style: italic; }
   </style>
 </head>
 <body>
@@ -247,31 +271,51 @@
 </div>
 <div id="app" hidden>
 <nav>
-  <button class="menu-toggle" id="menuToggle" type="button"
-          aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <line x1="3" y1="6" x2="21" y2="6"/>
-      <line x1="3" y1="12" x2="21" y2="12"/>
-      <line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </button>
-  <div class="nav-links" id="navLinks">
-    <a href="#objectives">Objectives</a>
-    <a href="#basics">Networks</a>
-    <a href="#topologies">Topologies</a>
-    <a href="#osi">OSI Model</a>
-    <a href="#media">Media &amp; Devices</a>
-    <a href="#datalink">Data Link</a>
-    <a href="#network">Network Layer</a>
-    <a href="#transport">Transport</a>
-    <a href="#services">Services</a>
-    <a href="#security">Security</a>
-    <a href="#grades">Grades</a>
-    <a href="#summary">Summary</a>
-    <a href="#profile">Profile</a>
+  <div class="nav-bar">
+    <div class="nav-title">
+      Computer Network Associate
+      <small>Build and manage reliable networks.</small>
+    </div>
+    <button class="menu-toggle" id="menuToggle" type="button"
+            aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="nav-panel" id="navLinks">
+    <details class="mod-group">
+      <summary><span class="mod-num">01</span> Networking Fundamentals</summary>
+      <ul>
+        <li><a href="#objectives">Learning Objectives</a></li>
+        <li><a href="#basics">Networks</a></li>
+        <li><a href="#topologies">Topologies</a></li>
+        <li><a href="#osi">OSI Model</a></li>
+        <li><a href="#media">Media &amp; Devices</a></li>
+        <li><a href="#datalink">Data Link</a></li>
+        <li><a href="#network">Network Layer</a></li>
+        <li><a href="#transport">Transport</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#summary">Summary</a></li>
+      </ul>
+    </details>
+
+    <a class="mod-single" href="#mod-ip"><span class="mod-num">02</span> IP Addressing &amp; Subnetting</a>
+    <a class="mod-single" href="#mod-switching"><span class="mod-num">03</span> Switching &amp; VLANs</a>
+    <a class="mod-single" href="#mod-routing"><span class="mod-num">04</span> Routing Fundamentals</a>
+    <a class="mod-single" href="#mod-ipservices"><span class="mod-num">05</span> IP Services (DHCP, NAT, DNS)</a>
+    <a class="mod-single" href="#mod-wireless"><span class="mod-num">06</span> Wireless &amp; Network Access</a>
+    <a class="mod-single" href="#mod-secbasics"><span class="mod-num">07</span> Network Security Basics</a>
+    <a class="mod-single" href="#mod-automation"><span class="mod-num">08</span> Network Automation &amp; Troubleshooting</a>
+
+    <a class="nav-profile" href="#profile"><span class="mod-num">&#9881;</span> Profile</a>
   </div>
 </nav>
-
 <header>
   <h1>Networking Fundamentals</h1>
   <p class="subtitle">PAMANTASAN NG LUNGSOD NG MAYNILA</p>
@@ -665,18 +709,40 @@
     </form>
     <div id="changeMsg" role="alert"></div>
   </section>
-  <section id="summary">
-    <h2>Summary</h2>
-    <ul>
-      <li>The function and operation of a hub, a switch, and a router</li>
-      <li>Layer 2 switching, Layer 3 switching, and routing</li>
-      <li>The OSI model</li>
-      <li>The functionality of LAN, MAN, and WAN networks</li>
-      <li>Possible media types for LAN and WAN connections</li>
-      <li>The function and definition of firewalls and gateways</li>
-    </ul>
+    <section id="mod-ip">
+    <h2>02. IP Addressing &amp; Subnetting</h2>
+    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: IPv4 addressing, subnet masks, CIDR, subnetting, and IPv6 basics.</p></div>
   </section>
 
+  <section id="mod-switching">
+    <h2>03. Switching &amp; VLANs</h2>
+    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: switch operation, VLANs, access and trunk ports, and inter-VLAN routing.</p></div>
+  </section>
+
+  <section id="mod-routing">
+    <h2>04. Routing Fundamentals</h2>
+    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: routing tables, static routes, and dynamic routing protocols such as OSPF.</p></div>
+  </section>
+
+  <section id="mod-ipservices">
+    <h2>05. IP Services (DHCP, NAT, DNS)</h2>
+    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: how DHCP assigns addresses, how NAT and PAT share one public address, and how DNS resolves names.</p></div>
+  </section>
+
+  <section id="mod-wireless">
+    <h2>06. Wireless &amp; Network Access</h2>
+    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: Wi-Fi standards, access points, wireless security (WPA2 and WPA3), and network access control.</p></div>
+  </section>
+
+  <section id="mod-secbasics">
+    <h2>07. Network Security Basics</h2>
+    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: access control lists, port security, device hardening, and firewall basics.</p></div>
+  </section>
+
+  <section id="mod-automation">
+    <h2>08. Network Automation &amp; Troubleshooting</h2>
+    <div class="card"><p class="mod-placeholder">Content coming soon. Topics: automation basics, the troubleshooting method, and common diagnostic commands.</p></div>
+  </section>
   <section>
     <h2>Self-Check Questions</h2>
     <p class="quiz-q">1. Which layer of the OSI model does a switch use to forward frames?</p>
@@ -1086,7 +1152,7 @@
     if (result.expired) { expiredSession(); return; }
     gradeMsg.textContent = result.ok ? 'Grades saved.' : (result.error || 'Could not save grades.');
   });
-    // ===== MOBILE MENU =====
+     // ===== COURSE MENU (burger) =====
   (function () {
     const nav = document.querySelector('nav');
     const toggle = document.getElementById('menuToggle');
@@ -1104,15 +1170,10 @@
     toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
 
     // Close the menu after a section is chosen
-    nav.querySelectorAll('.nav-links a').forEach(link => {
+    nav.querySelectorAll('.nav-panel a').forEach(link => {
       link.addEventListener('click', () => setOpen(false));
     });
-
-    // Close the menu if the screen gets wider and it was open
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 700) setOpen(false);
-    });
-  })(); 
-  </script>
+  })();
+</script>
 </body>
 </html>
